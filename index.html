@@ -363,7 +363,15 @@ g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.prev
 var d=document,h=d.documentElement,main=d.querySelector('main.page');
 if(!main||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 var pg=[].slice.call(main.children).filter(function(e){return e.classList.contains('s');});
-if(pg.length<2||matchMedia('(max-width:600px)').matches)return;
+if(pg.length<2)return;
+/* phones: fade while scrolling, with no pinning or padding */
+if(matchMedia('(max-width:600px)').matches){
+var c1=pg[0],c2=pg[1],q=0;
+var ease=function(x){x=x<0?0:x>1?1:x;return x*x*(3-2*x);};
+var mf=function(){q=0;var y=window.scrollY||0,H=c1.offsetHeight||1;
+c1.style.opacity=1-ease(y/(H*.85));c2.style.opacity=.1+.9*ease(y/(H*.6));};
+window.addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(mf);},{passive:true});
+window.addEventListener('load',mf);mf();return;}
 var c=pg[0],p=pg[1];
 main.style.position='relative';main.style.display='flow-root';
 main.style.overflow=(window.CSS&&CSS.supports&&CSS.supports('overflow','clip'))?'clip':'visible';
