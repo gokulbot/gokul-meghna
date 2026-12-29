@@ -166,7 +166,7 @@ body{margin:0;background:var(--outer)}
 <style>
 #rsvp .rf .rf-ok{display:none}
 #rsvp.done .rf .rf-ok{display:block}
-#rsvp.done .rf>label,#rsvp.done .rf>.rf-b,#rsvp.done .rf>#rfnote{display:none}
+#rsvp.done .rf>label,#rsvp.done .rf>#rfgl,#rsvp.done .rf>.rf-b,#rsvp.done .rf>#rfnote{display:none}
 </style>
 </head>
 <body>
@@ -328,12 +328,13 @@ g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.prev
 <p class="rf-h">RSVP</p>
 <label>Your name<input id="rfname" type="text" autocomplete="name"></label>
 <label>Will you attend?<select id="rfatt"><option>Joyfully Accept</option><option>Regretfully decline</option></select></label>
+<label id="rfgl">Number of guests<select id="rfg"><option value="" selected>Select</option><option>1</option><option>2</option><option>3</option><option>4 +</option></select></label>
 <div class="rf-b"><a class="rf-send" id="rfsend" href="https://docs.google.com/forms/d/e/1FAIpQLSeLqI3livFsSBoJtqCdJbPgQmvBSMuvlV3lDVemiBEr5R823Q/viewform?usp=pp_url" target="_blank" rel="noopener">SEND RSVP</a></div>
-<p class="rf-t rf-s2" id="rfnote" role="status">Your reply is sent straight to us</p>
+<p class="rf-t rf-s2" id="rfnote" role="status">Tap Submit in the form to finish your RSVP</p>
 <p class="rf-t rf-ok">Your response has been recorded.<br>We can’t wait to celebrate with you.</p>
 <p class="rf-t rf-s2 rf-ok">Scroll down for contact details</p>
 </div>
-<form id="gfm" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSeLqI3livFsSBoJtqCdJbPgQmvBSMuvlV3lDVemiBEr5R823Q/formResponse" target="gfr" style="display:none" aria-hidden="true"><input type="hidden" id="gf1" name="entry.1733139903"><input type="hidden" id="gf2" name="entry.1527842428"></form>
+<form id="gfm" method="POST" action="https://docs.google.com/forms/d/e/1FAIpQLSeLqI3livFsSBoJtqCdJbPgQmvBSMuvlV3lDVemiBEr5R823Q/formResponse" target="gfr" style="display:none" aria-hidden="true"><input type="hidden" id="gf1" name="entry.1733139903"><input type="hidden" id="gf2" name="entry.1527842428"><input type="hidden" id="gf3"></form>
 <iframe name="gfr" id="gfr" title="" aria-hidden="true" tabindex="-1" style="display:none"></iframe>
 </section>
 <section class="s" id="contact" style="aspect-ratio:1024/1366;">
@@ -524,19 +525,20 @@ d.body.appendChild(ov);
 btn.addEventListener('click',function(e){e.preventDefault();ov.style.pointerEvents='auto';ov.style.opacity='1';
 setTimeout(function(){a.classList.add('form');b.style.display='';if(wrap)layout();(wrap||a).scrollIntoView();ov.style.opacity='0';ov.style.pointerEvents='none';},470);});}
 var nm=d.getElementById('rfname'),att=d.getElementById('rfatt'),note=d.getElementById('rfnote'),snd=d.getElementById('rfsend'),fr=d.getElementById('gfr'),fm=d.getElementById('gfm');
-var FU='https://docs.google.com/forms/d/e/1FAIpQLSeLqI3livFsSBoJtqCdJbPgQmvBSMuvlV3lDVemiBEr5R823Q/viewform?usp=pp_url',NOTE='Your reply is sent straight to us',pend=false,armed=false,link=false,tm=0;
-function fill(){snd.href=FU+'&entry.1733139903='+encodeURIComponent(nm.value.trim())+'&entry.1527842428='+encodeURIComponent(att.value);if(!link&&!pend)note.textContent=NOTE;}
+var FU='https://docs.google.com/forms/d/e/1FAIpQLSeLqI3livFsSBoJtqCdJbPgQmvBSMuvlV3lDVemiBEr5R823Q/viewform?usp=pp_url',NOTE='Tap Submit in the form to finish your RSVP',pend=false,armed=false,link=false,tm=0;
+/* Paste the guest question's ID between the quotes, e.g. 'entry.123456789' */
+var GID='entry.1337541204';
+var gs=d.getElementById('rfg'),gl=d.getElementById('rfgl');
+function yes(){return att.value==='Joyfully Accept';}
+function fill(){snd.href=FU+'&entry.1733139903='+encodeURIComponent(nm.value.trim())+'&entry.1527842428='+encodeURIComponent(att.value)+(GID&&yes()&&gs.value?'&'+GID+'='+encodeURIComponent(gs.value):'');gl.style.display=yes()?'':'none';if(!link&&!pend)note.textContent=NOTE;}
 function fb(){if(!pend)return;pend=false;armed=false;clearTimeout(tm);link=true;fill();snd.textContent='OPEN RSVP FORM';note.textContent='We couldn’t send it automatically. Please tap to finish in our form.';}
 function ok(){if(!pend)return;pend=false;armed=false;clearTimeout(tm);a.classList.add('done');a.querySelector('.rf-h').textContent='Thank you';}
 d.addEventListener('securitypolicyviolation',fb);
 fr.addEventListener('load',function(){if(armed)ok();});
-nm.addEventListener('input',fill);att.addEventListener('change',fill);
-snd.addEventListener('click',function(e){if(link)return;e.preventDefault();
-if(!nm.value.trim()){note.textContent='Please enter your name';nm.focus();return;}
-if(pend)return;pend=true;armed=true;snd.textContent='SENDING…';note.textContent='';
-d.getElementById('gf1').value=nm.value.trim();d.getElementById('gf2').value=att.value;
-tm=setTimeout(fb,10000);
-try{fm.submit();}catch(x){fb();}});
+nm.addEventListener('input',fill);att.addEventListener('change',fill);gs.addEventListener('change',fill);
+snd.addEventListener('click',function(e){
+if(!nm.value.trim()){e.preventDefault();note.textContent='Please enter your name';nm.focus();return;}
+fill();});
 fill();
 return; /* RSVP form to contacts is a plain scroll, no fade */
 var wrap=d.createElement('div'),slot=d.createElement('div'),bg=d.createElement('div');
