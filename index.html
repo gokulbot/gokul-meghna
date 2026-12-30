@@ -380,7 +380,11 @@ function sm(x){x=x<0?0:x>1?1:x;return x*x*(3-2*x);}
 function draw(){raf=0;var y=window.scrollY||h.scrollTop||0;
 var o=Math.round((1-sm(y/D))*1000)/1000;if(o===last)return;last=o;
 c.style.opacity=o;c.style.visibility=o<.01?'hidden':'visible';c.style.pointerEvents=o>.5?'auto':'none';}
-function layout(){slot.style.minHeight=Math.max(c.offsetHeight,p.offsetHeight)+'px';
+var H=0,W=0,touch=matchMedia('(pointer:coarse)').matches;
+/* on phones, keep the first good screen height so the gap stays put when the address bar moves */
+function layout(){var hm=Math.max(c.offsetHeight,p.offsetHeight);
+if(!touch||W!==window.innerWidth||H<=hm){W=window.innerWidth;H=Math.max(window.innerHeight,hm);}
+slot.style.height=H+'px';sp.style.height=Math.round(.5*H)+'px';
 D=Math.max(1,sp.offsetHeight);
 last=-1;draw();}
 window.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(draw);},{passive:true});
