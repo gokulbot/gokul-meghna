@@ -282,7 +282,7 @@ g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.prev
 <div class="t czd mc" style="left:27.100%;top:29.639%;font-size:4.688cqw;line-height:1.333;height:1.204%;color:#7a004b" data-w="275">Reception</div>
 <div class="t sc ml" style="left:55.371%;top:43.658%;font-size:6.309cqw;line-height:1.006;height:1.223%;color:#3a7313" data-w="267">MEHENDI </div>
 <div class="t al ml" style="left:54.590%;top:48.005%;font-size:2.930cqw;line-height:1.133;height:0.640%" data-w="359">Thursday 29<sup>th</sup> January 2027</div>
-<div class="t al ml" style="left:54.590%;top:48.796%;font-size:2.930cqw;line-height:1.133;height:0.640%" data-w="277"> 8:00 AM to 11:00 AM</div>
+<div class="t al ml" style="left:54.590%;top:48.796%;font-size:2.930cqw;line-height:1.133;height:0.640%"> 9:30 AM onwards</div>
 <div class="t czd ml" style="left:55.078%;top:50.452%;font-size:2.148cqw;line-height:1.318;height:0.546%" data-w="241">At Brides Residence </div>
 <div class="t czd ml" style="left:55.078%;top:51.016%;font-size:2.148cqw;line-height:1.364;height:0.565%" data-w="229">Decent  Junction, </div>
 <div class="t czd ml" style="left:55.078%;top:51.600%;font-size:2.148cqw;line-height:1.364;height:0.565%" data-w="92">Kollam</div>
@@ -375,8 +375,6 @@ main.insertBefore(wrap,c);wrap.appendChild(slot);slot.appendChild(g);slot.append
 [c,p].forEach(function(e){e.style.position='absolute';e.style.left='0';e.style.width='100%';e.style.boxShadow='0 0 46px 26px rgba(255,255,255,.9)';});
 c.style.zIndex='2';p.style.zIndex='1';c.style.willChange='opacity';
 var ph=matchMedia('(max-width:600px)').matches;
-/* phones: parchment behind the pages instead of white bands */
-if(ph){g.style.background='#f2e6cf';[c,p].forEach(function(e){e.style.boxShadow='0 0 46px 26px #f2e6cf';});}
 /* tallest the screen gets (address bar hidden) */
 var tall=d.createElement('div');tall.style.cssText='position:fixed;top:0;width:0;height:100vh;height:100lvh;visibility:hidden';d.body.appendChild(tall);
 var D=1,raf=0,last=-1;
@@ -384,7 +382,9 @@ function sm(x){x=x<0?0:x>1?1:x;return x*x*(3-2*x);}
 function draw(){raf=0;var y=window.scrollY||h.scrollTop||0;
 var o=Math.round((1-sm(y/D))*1000)/1000;if(o===last)return;last=o;
 c.style.opacity=o;c.style.visibility=o<.01?'hidden':'visible';c.style.pointerEvents=o>.5?'auto':'none';}
-function layout(){var vh=window.innerHeight;D=Math.max(1,Math.round(.5*vh));
+/* visible height with the address bar showing */
+var small=d.createElement('div');small.style.cssText='position:fixed;top:0;width:0;height:100vh;height:100svh;visibility:hidden';d.body.appendChild(small);
+function layout(){var vv=window.visualViewport;var vh=ph?Math.min(small.offsetHeight||1e9,window.innerHeight,vv?vv.height:1e9):window.innerHeight;D=Math.max(1,Math.round(.5*vh));
 var hc=c.offsetHeight,hp=p.offsetHeight,hm=Math.max(hc,hp),m=Math.max(0,(vh-hm)/2),S=Math.max(2*m+hm,tall.offsetHeight);
 slot.style.height=S+'px';wrap.style.height=(S+D)+'px';
 c.style.top=(m+(hm-hc)/2)+'px';p.style.top=(m+(hm-hp)/2)+'px';
@@ -503,7 +503,7 @@ g.style.position='absolute';g.style.left='0';g.style.width='100%';g.style.boxSha
 var af=d.createElement('div');af.style.cssText='height:0;overflow:hidden;visibility:hidden';
 main.insertBefore(af,gw.nextSibling);
 rest.forEach(function(e){af.appendChild(e);});
-function fit(){var vh=window.innerHeight,H=g.offsetHeight,m=matchMedia('(max-width:600px)').matches?0:Math.max(0,(vh-H)/2);gw.style.height=(2*m+H)+'px';g.style.top=m+'px';}
+function fit(){var vh=window.innerHeight,H=g.offsetHeight,m=Math.max(0,(vh-H)/2);gw.style.height=(2*m+H)+'px';g.style.top=m+'px';}
 var fw=window.innerWidth;window.addEventListener('resize',function(){if(window.innerWidth!==fw){fw=window.innerWidth;fit();}});window.addEventListener('load',fit);
 if(d.fonts&&d.fonts.ready)d.fonts.ready.then(fit);
 fit();
