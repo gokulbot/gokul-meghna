@@ -368,21 +368,20 @@ var c=pg[0],p=pg[1];
 main.style.position='relative';main.style.display='flow-root';
 main.style.overflow=(window.CSS&&CSS.supports&&CSS.supports('overflow','clip'))?'clip':'visible';
 var wrap=d.createElement('div');wrap.style.cssText='position:relative;width:100%';
-var slot=d.createElement('div');slot.style.cssText='position:sticky;top:0;width:100%;overflow:hidden';
+var slot=d.createElement('div');slot.style.cssText='position:sticky;top:0;width:100%;overflow:hidden;height:100vh;height:100dvh';
+var sp=d.createElement('div');sp.style.cssText='height:50vh;height:50dvh';
 var g=d.createElement('div');g.setAttribute('aria-hidden','true');
 g.style.cssText='position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;background:radial-gradient(ellipse 85% 65% at 50% 50%,#fff 0%,#fbf8f2 50%,#f2e6cf 100%)';
-main.insertBefore(wrap,c);wrap.appendChild(slot);slot.appendChild(g);slot.appendChild(p);slot.appendChild(c);
-[c,p].forEach(function(e){e.style.position='absolute';e.style.left='0';e.style.width='100%';e.style.boxShadow='0 0 46px 26px rgba(255,255,255,.9)';});
+main.insertBefore(wrap,c);wrap.appendChild(slot);wrap.appendChild(sp);slot.appendChild(g);slot.appendChild(p);slot.appendChild(c);
+[c,p].forEach(function(e){e.style.position='absolute';e.style.left='0';e.style.width='100%';e.style.top='50%';e.style.transform='translateY(-50%)';e.style.boxShadow='0 0 46px 26px rgba(255,255,255,.9)';});
 c.style.zIndex='2';p.style.zIndex='1';c.style.willChange='opacity';
 var D=1,raf=0,last=-1;
 function sm(x){x=x<0?0:x>1?1:x;return x*x*(3-2*x);}
 function draw(){raf=0;var y=window.scrollY||h.scrollTop||0;
 var o=Math.round((1-sm(y/D))*1000)/1000;if(o===last)return;last=o;
 c.style.opacity=o;c.style.visibility=o<.01?'hidden':'visible';c.style.pointerEvents=o>.5?'auto':'none';}
-function layout(){var vh=window.innerHeight;D=Math.max(1,Math.round(.5*vh));
-var hc=c.offsetHeight,hp=p.offsetHeight,hm=Math.max(hc,hp),m=Math.max(0,(vh-hm)/2),S=2*m+hm;
-slot.style.height=S+'px';wrap.style.height=(S+D)+'px';
-c.style.top=(m+(hm-hc)/2)+'px';p.style.top=(m+(hm-hp)/2)+'px';
+function layout(){slot.style.minHeight=Math.max(c.offsetHeight,p.offsetHeight)+'px';
+D=Math.max(1,sp.offsetHeight);
 last=-1;draw();}
 window.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(draw);},{passive:true});
 window.addEventListener('resize',layout);window.addEventListener('load',layout);
