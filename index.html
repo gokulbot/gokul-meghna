@@ -385,7 +385,7 @@ c.style.opacity=o;c.style.visibility=o<.01?'hidden':'visible';c.style.pointerEve
 /* visible height with the address bar showing */
 var small=d.createElement('div');small.style.cssText='position:fixed;top:0;width:0;height:100vh;height:100svh;visibility:hidden';d.body.appendChild(small);
 function layout(){var vv=window.visualViewport;var vh=ph?Math.min(small.offsetHeight||1e9,window.innerHeight,vv?vv.height:1e9):window.innerHeight;D=Math.max(1,Math.round(.5*vh));
-var hc=c.offsetHeight,hp=p.offsetHeight,hm=Math.max(hc,hp),m=Math.max(0,(vh-hm)/2),S=Math.max(2*m+hm,tall.offsetHeight);
+var hc=c.offsetHeight,hp=p.offsetHeight,hm=Math.max(hc,hp),m=Math.max(0,(vh-hm)/2),S=2*m+hm;
 slot.style.height=S+'px';wrap.style.height=(S+D)+'px';
 c.style.top=(m+(hm-hc)/2)+'px';p.style.top=(m+(hm-hp)/2)+'px';
 last=-1;draw();}
